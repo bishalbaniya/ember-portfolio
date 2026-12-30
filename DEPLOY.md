@@ -21,7 +21,7 @@ The installer generates the private `.env` file once. Read `ADMIN_USER` and `ADM
 
 ## Edit the portfolio
 
-- **STRIKE** manages the identity, About, contact details, social profiles and résumé. The GitHub field starts at https://github.com/sachitdhakal.
+- **STRIKE** manages the identity, About, contact details, social profiles and résumé. The GitHub field starts at https://github.com/bishalbaniya.
 - **Projects** accepts the project name as its title, optional image, stack, links and eight case-study fields. Leave sections blank to omit them.
 - **Experience** accepts a role or milestone as its title. Set the kind, organization, dates, responsibilities and achievements.
 - **Media** provides URLs for images and PDFs. Paste the full HTTPS file URL into the corresponding field.

@@ -49,7 +49,7 @@ try {
     await wait(400)
     await shot(id)
     if (id === 'contact')
-      assert.equal(await page.locator('a[href="https://github.com/sachitdhakal"]').count(), 1)
+      assert.equal(await page.locator('a[href="https://github.com/bishalbaniya"]').count(), 1)
     if (id === 'projects') {
       await page.click('.projectLinks button')
       await wait(650)

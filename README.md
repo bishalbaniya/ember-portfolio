@@ -1,6 +1,6 @@
 # STRIKE.
 
-Sam Strange’s interactive developer portfolio. The matchbox is a procedural Three.js scene with a movable tray, 20 instanced wooden matches and four individually animated matches. Its sleeve and printed details are generated locally with Canvas. The animated flame and cutout use GLSL.
+Bishal Baniya’s interactive developer portfolio. The matchbox is a procedural Three.js scene with a movable tray, 20 instanced wooden matches and four individually animated matches. Its sleeve and printed details are generated locally with Canvas. The animated flame and cutout use GLSL.
 
 ## WordPress and VPS deployment
 
@@ -25,7 +25,7 @@ Edit `src/data/portfolio.ts`. The exported types describe the available fields.
 
 - **Identity** — `name` and `role` appear on the sleeve and pages. `tagline` appears on the studio surface and the business card. Update the static metadata in `index.html` if you change the identity.
 - **About** — supply the introduction, background, interests, philosophy, personal notes, skill names and optional portrait.
-- **Projects** — replace the clearly marked sample, remove `sample: true` and populate all eight study entries. Duplicate the object for each additional project. Set `cover` to a real image or omit it to keep the abstract print. The optional `live` and `github` URLs enable outbound links.
+- **Projects** — edit the case studies in the projects array. Duplicate the object for each additional project. Set `cover` to a real image or omit it to keep the abstract print. The optional `live` and `github` URLs enable outbound links.
 - **Experience** — add entries to `timeline` in the order you want them displayed. Use the specified kind, organization, role, period, responsibilities and verified achievements. Empty arrays are valid.
 - **Contact** — set `email` to a bare address to enable mail and copy actions. Supply profile URLs, social links, availability and a résumé URL as applicable. Copy uses the browser Clipboard API on localhost or HTTPS. The site has no submission backend.
 
