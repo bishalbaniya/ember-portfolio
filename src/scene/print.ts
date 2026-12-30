@@ -160,7 +160,7 @@ export function artwork() {
     line(c, x - 78, 223, x - 44, 223, 6)
     line(c, x + 44, 223, x + 78, 223, 6)
   }
-  const title = (x: number, y: number) => label(c, 'EMBER', x, y, 1010, 455, '400 510px Anton', 6)
+  const title = (x: number, y: number) => label(c, 'STRIKE', x, y, 1010, 455, '400 510px Anton', 6)
   c.fillStyle = black
   for (let n = 32; n >= 0; n -= 2) title(1321 + n * 0.74, 328 + n)
   c.fillStyle = cream

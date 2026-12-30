@@ -5,11 +5,9 @@ try {
   const root = process.env.STRIKE_URL || 'http://localhost:4173'
   const errors = []
   const page = await b.newPage({ viewport: { width: 1220, height: 800 } })
-  page.setDefaultTimeout(15000)
+  page.setDefaultTimeout(9000)
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (e) => {
-    // Chromium reports synchronous pixel reads when capturing WebGL screenshots.
-    if (e.type() === 'warning' && /GL Driver Message .*GPU stall due to ReadPixels/.test(e.text())) return
     if (e.type() === 'error' || e.type() === 'warning') errors.push(e.text())
   })
   const wait = (t) => page.waitForTimeout(t)
@@ -17,9 +15,9 @@ try {
     await wait(200)
     await page.screenshot({ path: 'test-results/' + name + '.jpg', quality: 90 })
   }
-  const visible = (sel) => page.waitForSelector(sel, { timeout: 15000 })
+  const visible = (sel) => page.waitForSelector(sel, { timeout: 8000 })
   const check = async (path) => {
-    await page.waitForURL(root + path, { timeout: 15000 })
+    await page.waitForURL(root + path, { timeout: 8000 })
     await page.waitForFunction((p) => document.title.toLowerCase().startsWith(p), path.slice(1))
     await visible('.page:not([inert])')
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth))
@@ -51,7 +49,7 @@ try {
     await wait(400)
     await shot(id)
     if (id === 'contact')
-      assert.equal(await page.locator('a[href="https://github.com/bishalbaniya"]').count(), 1)
+      assert.equal(await page.locator('a[href="https://github.com/sachitdhakal"]').count(), 1)
     if (id === 'projects') {
       await page.click('.projectLinks button')
       await wait(650)

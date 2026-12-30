@@ -280,7 +280,7 @@ function Contact() {
       >
         <div>
           <img src="/flame.svg" alt="" />
-          <small>EMBER.</small>
+          <small>STRIKE.</small>
         </div>
         <h2>{data.name}</h2>
         <small>{data.role}</small>

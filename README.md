@@ -1,6 +1,6 @@
-# EMBER.
+# STRIKE.
 
-Bishal Baniya’s interactive developer portfolio. The matchbox is a procedural Three.js scene with a movable tray, 20 instanced wooden matches and four individually animated matches. Its sleeve and printed details are generated locally with Canvas. The animated flame and cutout use GLSL.
+Sam Strange’s interactive developer portfolio. The matchbox is a procedural Three.js scene with a movable tray, 20 instanced wooden matches and four individually animated matches. Its sleeve and printed details are generated locally with Canvas. The animated flame and cutout use GLSL.
 
 ## WordPress and VPS deployment
 
@@ -8,16 +8,16 @@ See [DEPLOY.md](DEPLOY.md) for the Docker Compose installer, WordPress screens, 
 
 ## Local development
 
-Install Bun 1.5 or newer, then run these commands from the project root.
+Install Bun, then run these commands from the project root.
 
 ```sh
 bun install
 bun run dev
 ```
 
-Open the local URL printed by Vite. Click the box, drag the tray to the left or swipe left. Choose a colored match or its corresponding button. To close the drawer, click the sleeve, swipe right or use the close button. Fresh box and the EMBER logo clear visited matches and close the box. Back to box preserves the charred heads. Sound starts enabled on the first interaction and remembers your mute preference.
+Open the local URL printed by Vite. Click the box, drag the tray to the left or swipe left. Choose a colored match or its corresponding button. To close the drawer, click the sleeve, swipe right or use the close button. Fresh box and the STRIKE logo clear visited matches and close the box. Back to box preserves the charred heads. Sound starts enabled on the first interaction and remembers your mute preference.
 
-Tab through the controls and press Enter or Space to activate a button. The Menu dialog offers direct links and a persistent setting to skip cinematic transitions. Escape dismisses the dialog. The operating system’s reduced-motion setting also bypasses the strike. Browsers without WebGL 2 get pre-rendered views of the original 3D box with the same destinations.
+Tab through the controls and press Enter or Space to activate a button. The Menu dialog offers direct links and a persistent setting to skip cinematic transitions. Escape dismisses the dialog. The operating system’s reduced-motion setting also bypasses the strike. Browsers without WebGL 2 get a flat illustrated box with the same destinations.
 
 ## Edit the standalone fallback
 
@@ -25,7 +25,7 @@ Edit `src/data/portfolio.ts`. The exported types describe the available fields.
 
 - **Identity** — `name` and `role` appear on the sleeve and pages. `tagline` appears on the studio surface and the business card. Update the static metadata in `index.html` if you change the identity.
 - **About** — supply the introduction, background, interests, philosophy, personal notes, skill names and optional portrait.
-- **Projects** — duplicate an existing case study and update all eight entries. Set `cover` to a real image or omit it to keep the abstract print. The optional `live` and `github` URLs enable outbound links.
+- **Projects** — replace the clearly marked sample, remove `sample: true` and populate all eight study entries. Duplicate the object for each additional project. Set `cover` to a real image or omit it to keep the abstract print. The optional `live` and `github` URLs enable outbound links.
 - **Experience** — add entries to `timeline` in the order you want them displayed. Use the specified kind, organization, role, period, responsibilities and verified achievements. Empty arrays are valid.
 - **Contact** — set `email` to a bare address to enable mail and copy actions. Supply profile URLs, social links, availability and a résumé URL as applicable. Copy uses the browser Clipboard API on localhost or HTTPS. The site has no submission backend.
 

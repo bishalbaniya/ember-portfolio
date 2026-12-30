@@ -8,7 +8,7 @@ try {
     hasTouch: true,
   })
   const session = await page.context().newCDPSession(page)
-  page.setDefaultTimeout(15000)
+  page.setDefaultTimeout(8000)
   page.on('pageerror', (e) => {
     throw e
   })

@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: EMBER Portfolio
- * Description: Portfolio editor and public read-only content for the EMBER frontend.
+ * Plugin Name: STRIKE Portfolio
+ * Description: Portfolio editor and public read-only content for the STRIKE frontend.
  */
 namespace Strike;
 defined('ABSPATH') || exit;
@@ -31,7 +31,7 @@ const EXPERIENCE = [
 ];
 const SCHEMAS = ['strike_project' => PROJECT, 'strike_entry' => EXPERIENCE];
 const URL_KEYS = ['cover', 'live', 'github', 'linkedin', 'portrait', 'resume'];
-const DEFAULTS = ['name'=>'Bishal Baniya','role'=>'Software Developer','tagline'=>'One spark. A whole world.', 'github'=>'https://github.com/bishalbaniya'];
+const DEFAULTS = ['name'=>'Sam Strange','role'=>'Developer','tagline'=>'One spark. A whole world.', 'github'=>'https://github.com/sachitdhakal'];
 
 function lines($text) {
     return array_values(array_filter(array_map('trim', explode("\n", $text)), 'strlen'));
@@ -79,9 +79,9 @@ function fields($schema, $values) {
 }
 
 add_action('admin_menu', function () {
-    add_menu_page('EMBER portfolio','EMBER','manage_options','strike',function () {
+    add_menu_page('STRIKE portfolio','STRIKE','manage_options','strike',function () {
         if (!current_user_can('manage_options')) return;
-        echo '<div class="wrap"><h1>EMBER · Public profile</h1><p>These fields are public. Use Projects and Experience in the sidebar for individual entries.</p>';
+        echo '<div class="wrap"><h1>STRIKE · Public profile</h1><p>These fields are public. Use Projects and Experience in the sidebar for individual entries.</p>';
         if (isset($_POST['strike_data'])) {
             check_admin_referer('strike_profile');
             $values = clean(wp_unslash($_POST['strike_data']), PROFILE);

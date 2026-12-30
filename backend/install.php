@@ -23,7 +23,7 @@ if (!is_email($email) || !validate_username($login) || strlen($password) < 24) {
     fwrite(STDERR, "Invalid administrator details.\n");
     exit(1);
 }
-$result = wp_install('EMBER', $login, $email, false, '', $password);
+$result = wp_install('STRIKE', $login, $email, false, '', $password);
 if (is_wp_error($result) || !is_numeric($result['user_id'] ?? null)) exit(1);
 update_option('siteurl', $site);
 update_option('home', $site);

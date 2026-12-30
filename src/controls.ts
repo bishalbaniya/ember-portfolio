@@ -49,9 +49,7 @@ export function choose(id: Section, go: () => void) {
   const timeline = gsap.timeline({ onUpdate: () => motion.draw(), onComplete: go })
   animation = timeline
   timeline
-    .to(motion, { time: 0.88, duration: 0.88, ease: 'none' })
-    .to(motion, { time: 1.39, duration: 0.9, ease: 'none' })
-    .to(motion, { time: 2.06, duration: 1.15, ease: 'none' })
+    .to(motion, { time: 2.06, duration: 2.06, ease: 'none' })
     .call(() => update({ phase: 'extracting' }), [], 0.01)
     .call(
       () => {
@@ -69,7 +67,7 @@ export function choose(id: Section, go: () => void) {
       [],
       0.88,
     )
-    .call(() => update({ phase: 'transitioning' }), [], 1.78)
+    .call(() => update({ phase: 'transitioning' }), [], 1.39)
 }
 export function backToTray() {
   cancel()

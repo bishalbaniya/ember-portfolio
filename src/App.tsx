@@ -19,7 +19,7 @@ function Header({ page, reset }: { page: boolean; reset: () => void }) {
     >
       <Link
         className="brand"
-        aria-label="EMBER, return to a fresh box"
+        aria-label="STRIKE, return to a fresh box"
         to="/"
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
@@ -28,7 +28,7 @@ function Header({ page, reset }: { page: boolean; reset: () => void }) {
         }}
       >
         <img src="/flame.svg" alt="" />
-        EMBER<span>.</span>
+        STRIKE<span>.</span>
       </Link>
       <div className="tools">
         {page ? (
@@ -123,7 +123,7 @@ export default function App() {
     cancel()
     window.scrollTo(0, 0)
     document.title =
-      (route ? route.label + ' — ' : '') + 'EMBER. — ' + portfolio.name + ', ' + portfolio.role
+      (route ? route.label + ' — ' : '') + 'STRIKE. — ' + portfolio.name + ', ' + portfolio.role
     if (route) {
       current().visit(route.id)
       update({ phase: 'active', hover: undefined, selected: route.id })

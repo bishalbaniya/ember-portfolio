@@ -1,4 +1,4 @@
-# EMBER on a VPS
+# STRIKE on a VPS
 
 The public site runs on React. Caddy serves the production files, provisions HTTPS and forwards WordPress requests. PHP and MariaDB stay inside the Docker network. A WordPress must-use plugin provides the editor and read-only portfolio API. The browser receives public content only.
 
@@ -21,7 +21,7 @@ The installer generates the private `.env` file once. Read `ADMIN_USER` and `ADM
 
 ## Edit the portfolio
 
-- **EMBER** manages the identity, About, contact details, social profiles and résumé. The GitHub field starts at https://github.com/bishalbaniya.
+- **STRIKE** manages the identity, About, contact details, social profiles and résumé. The GitHub field starts at https://github.com/sachitdhakal.
 - **Projects** accepts the project name as its title, optional image, stack, links and eight case-study fields. Leave sections blank to omit them.
 - **Experience** accepts a role or milestone as its title. Set the kind, organization, dates, responsibilities and achievements.
 - **Media** provides URLs for images and PDFs. Paste the full HTTPS file URL into the corresponding field.

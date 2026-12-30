@@ -331,81 +331,54 @@ input {
   width: 18px;
   height: 18px;
 }
-/* Align hit areas with the projected match heads in each camera view. */
 .flat {
   position: absolute;
   left: 50%;
-  top: 45.2%;
-  width: min(121vw, 160vh);
-  aspect-ratio: 1.6;
-  transform: translate(-50%, -45.2%);
-  pointer-events: none;
-  background: url('/box/wide-closed.webp') center / contain no-repeat;
+  top: 45%;
+  width: min(73vw, 62vh);
+  aspect-ratio: 1.65;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  transition: transform 0.45s;
 }
 .flat.spread {
-  width: min(127.4vw, 160vh);
-  background-image: url('/box/wide-open.webp');
+  transform: translate(-50%, -50%) rotate(-9deg) scale(0.64) translateX(39%);
 }
-.flat-cover {
+.flat-cover,
+.flat-tray {
   position: absolute;
-  inset: 28% 30% 38%;
-  transform: rotate(-16deg);
-  pointer-events: auto;
+  inset: 0;
+  box-shadow:
+    0 7px #975,
+    3px 24px 45px #301a0570;
 }
-.spread .flat-cover {
-  inset: 27% 21% 43% 46%;
-  transform: rotate(-20deg);
+.flat-cover canvas {
+  width: 100%;
+  display: block;
 }
-.flat [data-id] {
-  position: absolute;
-  left: calc(22.15% + var(--slot) * 1.578%);
-  top: calc(49.44% + var(--slot) * 6.208%);
-  width: 4%;
-  height: 6.6%;
-  transform-origin: center;
-  transform: translate(-50%, -50%) rotate(-19.75deg);
-  pointer-events: auto;
+.flat-tray {
+  background: #af8656;
+  border: 0.8vw solid #dab488;
+  display: grid;
+  gap: 5%;
+  padding: 3%;
+  transition: transform 0.45s;
 }
-.flat [data-id]::after {
+.spread .flat-tray {
+  transform: translateX(-82%);
+}
+.flat-tray div {
+  background: #ebc895;
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  font: bold clamp(12px, 3vw, 25px) var(--mono);
+}
+.flat-tray div:before {
   content: '';
-  position: absolute;
-  inset: 0 -500% 0 0;
-}
-.flat .spent::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 25%;
-  width: 84%;
-  height: 50%;
+  background: currentColor;
+  width: 12%;
+  height: 130%;
   border-radius: 50%;
-  background: #302824;
-}
-@media (max-aspect-ratio: 94/100) {
-  .flat {
-    width: min(100vw, 74.8vh);
-    aspect-ratio: 9/16;
-    background-image: url('/box/tall-closed.webp');
-  }
-  .flat.spread {
-    width: min(100vw, 110vh);
-    background-image: url('/box/tall-open.webp');
-  }
-  .flat-cover {
-    inset: 31% 10% 41%;
-    transform: rotate(-24deg);
-  }
-  .spread .flat-cover {
-    inset: 33% 10% 50% 44%;
-    transform: rotate(-28.56deg);
-  }
-  .flat [data-id] {
-    left: calc(10.88% + var(--slot) * 3.218%);
-    top: calc(50.735% + var(--slot) * 2.937%);
-    width: 6%;
-    height: 3.3%;
-    transform: translate(-50%, -50%) rotate(-28.56deg);
-  }
 }
 @media (pointer: coarse) {
   .touch {
