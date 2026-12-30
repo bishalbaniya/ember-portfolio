@@ -12,7 +12,6 @@ import { useNavigate } from 'react-router'
 import { sections, type Section, portfolio } from './data/portfolio'
 import { motion, current, update, useBox } from './state'
 import { slide, choose, overBox, target, freshBox } from './controls'
-import { artwork } from './scene/print'
 
 const Scene = lazy(() => import('./scene/Scene'))
 class Boundary extends Component<{ children: ReactNode }> {
@@ -28,28 +27,20 @@ class Boundary extends Component<{ children: ReactNode }> {
   }
 }
 function Fallback() {
-  const frame = useRef<HTMLDivElement>(null)
   const { phase, visited } = useBox()
-  useEffect(() => {
-    const canvas = document.createElement('canvas')
-    canvas.width = 660
-    canvas.height = 400
-    const context = canvas.getContext('2d')!
-    context.imageSmoothingQuality = 'high'
-    context.drawImage(artwork(), 0, 0, 660, 400)
-    frame.current?.replaceChildren(canvas)
-  }, [])
   const opened = !['closed', 'closing'].includes(phase)
+  // Non-WebGL browsers use transparent renders of the same Three.js scene.
   return (
     <div className={'flat ' + (opened ? 'spread' : '')}>
-      <div className="flat-tray">
-        {sections.map((s) => (
-          <div key={s.id} data-id={s.id} style={{ color: visited.includes(s.id) ? '#312822' : s.color }}>
-            {s.mark}
-          </div>
-        ))}
-      </div>
-      <div ref={frame} className="flat-cover" />
+      <div className="flat-cover" />
+      {opened && sections.map(({ id }, i) => (
+        <div
+          key={id}
+          data-id={id}
+          className={visited.includes(id) ? 'spent' : ''}
+          style={{ '--slot': i } as React.CSSProperties}
+        />
+      ))}
     </div>
   )
 }

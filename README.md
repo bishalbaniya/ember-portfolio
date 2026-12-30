@@ -17,7 +17,7 @@ bun run dev
 
 Open the local URL printed by Vite. Click the box, drag the tray to the left or swipe left. Choose a colored match or its corresponding button. To close the drawer, click the sleeve, swipe right or use the close button. Fresh box and the EMBER logo clear visited matches and close the box. Back to box preserves the charred heads. Sound starts enabled on the first interaction and remembers your mute preference.
 
-Tab through the controls and press Enter or Space to activate a button. The Menu dialog offers direct links and a persistent setting to skip cinematic transitions. Escape dismisses the dialog. The operating system’s reduced-motion setting also bypasses the strike. Browsers without WebGL 2 get a flat illustrated box with the same destinations.
+Tab through the controls and press Enter or Space to activate a button. The Menu dialog offers direct links and a persistent setting to skip cinematic transitions. Escape dismisses the dialog. The operating system’s reduced-motion setting also bypasses the strike. Browsers without WebGL 2 get pre-rendered views of the original 3D box with the same destinations.
 
 ## Edit the standalone fallback
 
