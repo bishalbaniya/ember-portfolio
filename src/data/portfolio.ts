@@ -97,7 +97,6 @@ export const portfolio: Portfolio = {
       category: 'Restaurant management',
       description: 'A shared workspace for restaurant staff, owners and platform operators.',
       stack: ['Elysia', 'PostgreSQL', 'React Native'],
-      github: 'https://github.com/bishalbaniya/restaurant-backend',
       study: {
         'The problem': 'Two managers can open the same floor plan and move the same table.',
         'Proposed solution': 'Check which version each manager saw before accepting an edit.',
