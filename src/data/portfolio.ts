@@ -65,7 +65,7 @@ export type Portfolio = {
 export const portfolio: Portfolio = {
   name: 'Bishal Baniya',
   role: 'Software Developer',
-  tagline: 'Web, mobile and Linux.',
+  tagline: 'One spark. A whole world.',
   about: {
     introduction: 'I build software for the web, phones and Linux. Sometimes I make them work together.',
     background: 'I spent two years teaching computer classes in Hetauda. Today I work on marketplace search, bookings and reporting at Hashtag Web Solutions.',

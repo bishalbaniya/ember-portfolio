@@ -225,6 +225,9 @@ export default function Home() {
           </div>
           <footer>
             <div>
+              <span className="burst" aria-hidden>
+                ✳
+              </span>
               {portfolio.tagline}
             </div>
             <button

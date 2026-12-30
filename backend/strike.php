@@ -31,7 +31,7 @@ const EXPERIENCE = [
 ];
 const SCHEMAS = ['strike_project' => PROJECT, 'strike_entry' => EXPERIENCE];
 const URL_KEYS = ['cover', 'live', 'github', 'linkedin', 'portrait', 'resume'];
-const DEFAULTS = ['name'=>'Bishal Baniya','role'=>'Software Developer','tagline'=>'Web, mobile and Linux.', 'github'=>'https://github.com/bishalbaniya'];
+const DEFAULTS = ['name'=>'Bishal Baniya','role'=>'Software Developer','tagline'=>'One spark. A whole world.', 'github'=>'https://github.com/bishalbaniya'];
 
 function lines($text) {
     return array_values(array_filter(array_map('trim', explode("\n", $text)), 'strlen'));
