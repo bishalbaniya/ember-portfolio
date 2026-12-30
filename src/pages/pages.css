@@ -1,0 +1,338 @@
+.page {
+  --rule: 1px solid #41332955;
+  min-height: 100svh;
+  padding: clamp(105px, 15vh, 160px) max(var(--edge), calc((100vw - 1260px) / 2)) 48px;
+  background: radial-gradient(ellipse at 24% 15%, #f6f1e6, #e8decd);
+  outline: none;
+  letter-spacing: -0.02em;
+  line-height: 1.55;
+  font-size: clamp(16px, 1.25vw, 21px);
+  overflow-wrap: anywhere;
+}
+.page:after {
+  position: fixed;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.14' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+.edition,
+.end,
+.projectLinks,
+.business > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.edition,
+.end {
+  border-top: var(--rule);
+  padding-top: 16px;
+}
+.end {
+  margin-top: clamp(40px, 8vw, 115px);
+  font-weight: 620;
+}
+.page small,
+.page h3,
+.stack {
+  font: 500 clamp(11px, 0.93vw, 14px)/1.5 var(--mono);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.edition small:first-child:before {
+  content: '';
+  width: 0.8em;
+  height: 1.12em;
+  border-radius: 58%;
+  background: var(--accent);
+  display: inline-block;
+  margin-right: 0.9em;
+  transform: rotate(30deg);
+  vertical-align: middle;
+}
+.page h1,
+.page h2,
+.page h3,
+.page p {
+  margin: 0;
+}
+.page h1 {
+  font: 400 min(9.4vw, 134px)/1.06 var(--display);
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
+  margin: 3.5vw 0 5vw;
+  text-wrap: balance;
+}
+.page h1 span,
+.work small,
+.projectLinks button,
+dt small,
+.cover {
+  color: var(--accent);
+}
+.page h2 {
+  font-size: clamp(35px, 4.1vw, 70px);
+  letter-spacing: -0.06em;
+  font-weight: 650;
+  line-height: 1.1;
+  margin: 12px 0;
+}
+.page p {
+  max-width: 62ch;
+  margin: 1em 0;
+}
+.bio,
+.contact,
+.work {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 7vw;
+}
+.bioRow {
+  padding: 1.25em 0;
+  border-top: var(--rule);
+}
+.page h3 {
+  margin-bottom: 10px;
+}
+.blank {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #6a5947;
+}
+.portrait {
+  width: 100%;
+  height: auto;
+}
+.specimen {
+  background: var(--accent);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5%;
+  outline: 4px double var(--paper);
+  outline-offset: -16px;
+  color: var(--paper);
+  transform: rotate(-2deg);
+  margin: 10px 3%;
+}
+.specimen img {
+  height: 52%;
+  filter: brightness(0) invert(95%) sepia(12%);
+}
+.specimen b {
+  font: 400 min(5vw, 78px) var(--display);
+  text-transform: uppercase;
+}
+.stack {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stack li {
+  padding: 6px 10px;
+  border: 1px solid;
+}
+.work {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4vw;
+  align-items: center;
+}
+.work + .work {
+  border-top: var(--rule);
+  margin-top: 48px;
+  padding-top: 48px;
+}
+.work.expanded {
+  grid-template-columns: 0.7fr 1fr;
+}
+.cover {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.projectLinks {
+  justify-content: flex-start;
+  gap: 1.5em;
+  margin-top: 22px;
+  font-weight: 650;
+}
+.projectLinks button,
+.details button,
+.details a {
+  padding: 6px 0;
+  border-bottom: 1px solid;
+}
+.projectLinks span {
+  margin-left: 10px;
+}
+.work > div:last-child {
+  grid-column: 1/-1;
+}
+.work dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 6vw;
+}
+.work dl div {
+  border-top: var(--rule);
+  padding: 28px 0;
+}
+.work dt {
+  font-size: 1.3em;
+  letter-spacing: -0.04em;
+  font-weight: 620;
+}
+.work dd {
+  margin: 10px 0;
+}
+dt small {
+  margin-right: 20px;
+}
+.timeline {
+  padding: 0 0 0 13px;
+  list-style: none;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+  padding: 0 0 62px 5vw;
+  transition:
+    transform 0.55s,
+    opacity 0.55s;
+}
+.timeline li:not(:last-child) {
+  border-left: 5px solid #c69761;
+}
+.timeline li:before {
+  content: '';
+  position: absolute;
+  left: -13px;
+  top: -2px;
+  width: 21px;
+  height: 30px;
+  background: var(--accent);
+  border-radius: 60%;
+  box-shadow: inset -4px -3px 6px #28150355;
+}
+.timeline li:last-child {
+  padding-bottom: 0;
+  margin-left: 5px;
+}
+.timeline li.observe:not(.in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.timeline h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 3.4vw, 49px);
+}
+.business {
+  transition: transform 0.3s;
+  aspect-ratio: 1.66;
+  background: #28241f;
+  color: var(--paper);
+  box-shadow:
+    2px 4px #756249,
+    5px 16px 26px #432b1438;
+  transform: rotate(-4deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8%;
+  outline: 1px solid #cfa76a;
+  outline-offset: -12px;
+}
+.business img {
+  width: 8%;
+  filter: brightness(1.75) sepia(1);
+}
+.business > div {
+  color: #f3c578;
+}
+.business > div:first-child {
+  margin-bottom: auto;
+}
+.business > div:last-child {
+  margin-top: auto;
+  padding-top: 1em;
+}
+.business h2 {
+  font-weight: 400;
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.contact {
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  padding: 0 3%;
+}
+.details h3 {
+  border-top: var(--rule);
+  padding-top: 1em;
+  margin-top: 2em;
+}
+.details h3:first-child {
+  margin-top: 0;
+}
+.details a,
+.details button {
+  display: inline-block;
+  margin-right: 1em;
+}
+@media (max-width: 740px) {
+  .edition small + small {
+    display: none;
+  }
+  .page h1 {
+    font-size: 12.6vw;
+    margin: 8vw 0 10vw;
+  }
+  .bio,
+  .contact,
+  .work,
+  .work.expanded,
+  .timeline li,
+  .work dl {
+    grid-template-columns: 1fr;
+  }
+  .work.expanded .projectArt {
+    width: 75%;
+  }
+  .specimen {
+    aspect-ratio: 2.3;
+    flex-direction: row;
+    margin: 0 2%;
+  }
+  .specimen b {
+    font-size: 10vw;
+  }
+  .timeline li {
+    padding-left: 30px;
+  }
+  .business {
+    margin: 12px 0;
+  }
+  .contact {
+    gap: 52px;
+  }
+  .work dl div {
+    padding: 18px 0;
+  }
+  .page h2 {
+    font-size: clamp(28px, 8vw, 50px);
+  }
+}

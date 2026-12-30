@@ -1,0 +1,37 @@
+{$STRIKE_SITE} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+	}
+
+	@blocked path /wp-admin/install.php /wp-admin/setup-config.php /wp-config.php /xmlrpc.php
+	@code path_regexp code (?i)^/wp-content/.*\.(php[0-9]?|phtml|phar)(/|$)
+	@cms path /wp-login.php /wp-admin /wp-admin/* /wp-includes/* /wp-content/* /wp-cron.php
+	@rest query rest_route=*
+	route {
+		respond @blocked 404
+		respond @code 404
+		handle /api/portfolio {
+			rewrite * /index.php?rest_route=/strike/v1/portfolio
+			reverse_proxy {$WP_UPSTREAM:wordpress:80}
+		}
+		handle @cms {
+			reverse_proxy {$WP_UPSTREAM:wordpress:80}
+		}
+		handle @rest {
+			reverse_proxy {$WP_UPSTREAM:wordpress:80}
+		}
+		handle /assets/* {
+			root * {$FRONT_ROOT:/srv}
+			header Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+		handle {
+			root * {$FRONT_ROOT:/srv}
+			try_files {path} /index.html
+			file_server
+		}
+	}
+}

@@ -1,0 +1,61 @@
+name: strike
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: strike
+      MARIADB_USER: strike
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Run deploy.sh first}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run deploy.sh first}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      STRIKE_SITE: ${STRIKE_SITE:?Missing site URL}
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: strike
+      WORDPRESS_DB_USER: strike
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISALLOW_FILE_EDIT', true);
+        define('FORCE_SSL_ADMIN', true);
+    volumes:
+      - wordpress:/var/www/html
+      - ./backend/strike.php:/var/www/html/wp-content/mu-plugins/strike.php:ro
+      - ./backend/install.php:/opt/strike-install.php:ro
+    healthcheck:
+      test: ["CMD-SHELL","test -s wp-config.php && php -r 'exit(@fsockopen(\"127.0.0.1\",80) ? 0 : 1);'"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      STRIKE_SITE: ${STRIKE_SITE}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  database:
+  wordpress:
+  caddy_data:
+  caddy_config:

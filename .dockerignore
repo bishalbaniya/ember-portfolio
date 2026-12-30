@@ -1,0 +1,11 @@
+*
+!src/
+!public/
+!index.html
+!package.json
+!bun.lock
+!tsconfig.json
+!vite.config.ts
+!deploy/
+deploy/*
+!deploy/Caddyfile
