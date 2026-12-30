@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as T from 'three'
 import { sections } from '../data/portfolio'
-import { current, motion, update, useBox } from '../state'
+import { current, motion, update, useBox, burn } from '../state'
 import { Model, headX, slot } from './Model'
 import { Surface, Shadow, FireEffect, flameUniforms } from './Effects'
 
@@ -150,7 +150,7 @@ function Product() {
     uniforms.screen.value.set(w, h)
     uniforms.clockTime.value = back ? back * 0.62 : t
     uniforms.back.value = back
-    uniforms.wipe.value = ease(t, 1.39, 2.05)
+    uniforms.wipe.value = ease(t, burn.start, burn.end)
     if (!current().ready) update({ ready: true })
   })
   return (

@@ -59,6 +59,8 @@ export const useBox = create<State>((set, get) => ({
 export const update = useBox.setState
 export const current = useBox.getState
 reduced.addEventListener('change', (e) => update({ reduce: e.matches }))
+export const burn = { start: 1.54, end: 2.56 }
+
 // Transient values shared by the animation timeline and the on-demand renderer.
 export const motion = {
   open: initial ? 1 : 0,

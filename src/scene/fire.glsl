@@ -43,7 +43,9 @@ void main(){
  float roll=turbulence(flow);
  vec2 warp=vec2(roll,noise(flow*.8+3.7))-.5;
  float fold=turbulence(flow*2.3+warp*3.);
- float edge=d-radius+progress*((roll-.5)*.32+(fold-.5)*.21-.047*q.y);
+ // Lift the flame front above the match before the lower edge catches.
+ float lift=.14*(1.-smoothstep(.12,.78,wipe));
+ float edge=d-radius+progress*((roll-.5)*.32+(fold-.5)*.21-(.047+lift)*q.y);
  float hole=progress*(1.-smoothstep(-.048,-.019,edge));
  #ifdef CUTOUT
    gl_FragColor=vec4(0.,0.,0.,hole);return;

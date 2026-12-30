@@ -1,5 +1,5 @@
 import gsap from 'gsap'
-import { current, update, motion } from './state'
+import { current, update, motion, burn } from './state'
 import { type Section } from './data/portfolio'
 import { sound } from './audio'
 
@@ -49,7 +49,7 @@ export function choose(id: Section, go: () => void) {
   const timeline = gsap.timeline({ onUpdate: () => motion.draw(), onComplete: go })
   animation = timeline
   timeline
-    .to(motion, { time: 2.06, duration: 2.06, ease: 'none' })
+    .to(motion, { time: burn.end, duration: burn.end, ease: 'none' })
     .call(() => update({ phase: 'extracting' }), [], 0.01)
     .call(
       () => {
@@ -67,7 +67,7 @@ export function choose(id: Section, go: () => void) {
       [],
       0.88,
     )
-    .call(() => update({ phase: 'transitioning' }), [], 1.39)
+    .call(() => update({ phase: 'transitioning' }), [], burn.start)
 }
 export function backToTray() {
   cancel()
