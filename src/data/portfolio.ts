@@ -92,6 +92,23 @@ export const portfolio: Portfolio = {
         'Lessons learned': 'Passing through the raw touches let me reuse the gesture handling already in Linux.',
       },
     },
+    {
+      name: 'Baresto',
+      category: 'Restaurant management',
+      description: 'A shared workspace for restaurant staff, owners and platform operators.',
+      stack: ['Elysia', 'PostgreSQL', 'React Native'],
+      github: 'https://github.com/bishalbaniya/restaurant-backend',
+      study: {
+        'The problem': 'Two managers can open the same floor plan and move the same table.',
+        'Proposed solution': 'Check which version each manager saw before accepting an edit.',
+        'My role': 'I worked on the shared API and the tools for managing dining rooms, tables and menus.',
+        'Technical architecture': 'The staff app, website and admin console share an Elysia API backed by PostgreSQL.',
+        'Implementation decisions': 'Each floor plan edit carries the revision that was on screen.',
+        Challenges: 'A phone can still show an old layout after someone changes it on the web.',
+        Results: 'Saving from an out-of-date screen can no longer silently overwrite a newer layout.',
+        'Lessons learned': 'A revision check gives each client the same answer about whether an edit is safe to save.',
+      },
+    },
   ],
   timeline: [
     {
