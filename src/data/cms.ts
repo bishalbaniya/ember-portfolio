@@ -27,7 +27,7 @@ function isPortfolio(data: Portfolio): boolean {
 export async function loadPortfolio() {
   const endpoint = import.meta.env.VITE_PORTFOLIO_API
   if (!endpoint) return
-  const key = 'strike.portfolio.' + endpoint
+  const key = 'ember.portfolio.' + endpoint
   const abort = new AbortController()
   const timeout = setTimeout(() => abort.abort(), 2500)
   try {
@@ -35,6 +35,7 @@ export async function loadPortfolio() {
     if (!res.ok) throw new Error('CMS unavailable')
     const data: Portfolio = await res.json()
     if (!isPortfolio(data)) throw new Error('Invalid portfolio')
+    if (!data.about.introduction && !data.contact.email && !data.projects.length && !data.timeline.length) return
     Object.assign(portfolio, data)
     try {
       localStorage.setItem(key, JSON.stringify(data))
